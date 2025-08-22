@@ -1,0 +1,46 @@
+.offices {
+  padding: 40px 20px;
+  background-color: #f2f4f8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.offices-container {
+  max-width: 900px;
+  margin: auto;
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.offices-container h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+.offices-container h2 {
+  margin-top: 25px;
+  color: #444;
+  font-size: 24px;
+}
+
+.offices-container p {
+  margin: 10px 0;
+  line-height: 1.7;
+  color: #555;
+}
+
+.map-container {
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.thanks {
+  font-weight: bold;
+  margin-top: 30px;
+  text-align: center;
+  color: #007BFF;
+}
