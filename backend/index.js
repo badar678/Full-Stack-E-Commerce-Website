@@ -1,4 +1,5 @@
-const port = 4000;
+require('dotenv').config();
+const port = process.env.PORT || 4000;
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
@@ -13,7 +14,7 @@ app.use(express.json());
 app.use(cors());
 
 // Database Connection With MongoDB
-mongoose.connect("mongodb+srv://badarsaeed678:saeed123ahmed@cluster0.7kgrbvx.mongodb.net/e-commerce");
+mongoose.connect(process.env.MONGODB_URI);
 
 // API Creation
 
@@ -175,7 +176,7 @@ let check = await Users.findOne({email:req.body.email})
                 }
             }
 
-            const token = jwt.sign(data,'secret_ecom');
+            const token = jwt.sign(data, process.env.JWT_SECRET);
             res.json({success:true,token})
 })
 
@@ -190,7 +191,7 @@ app.post('/login',async(req,res)=>{
                     id:user.id
                 }
             }
-            const token = jwt.sign(data,'secret_ecom');
+            const token = jwt.sign(data, process.env.JWT_SECRET);
             res.json({success:true,token});
         }
         else{
@@ -226,7 +227,7 @@ app.get('/popularinwomen',async (req,res)=>{
           }
           else{
             try {
-                const data = jwt.verify(token,'secret_ecom');
+                const data = jwt.verify(token, process.env.JWT_SECRET);
                 req.user = data.user;
                 next();
             } catch (error) {
